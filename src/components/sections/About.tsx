@@ -1,4 +1,6 @@
 import Image from "next/image";
+// 1. Pastikan Link sudah di-import
+import Link from "next/link";
 
 export default function About() {
   return (
@@ -80,10 +82,14 @@ export default function About() {
               </div>
             </div>
 
-            {/* Tombol Action */}
-            <button className="bg-[#467B98] text-white px-8 py-3 rounded-full font-semibold hover:bg-[#2F5E75] transition-colors shadow-md flex items-center gap-2">
+            {/* Tombol Action (DIMODIFIKASI MENJADI LINK) */}
+            {/* 2 & 3. Ganti button menjadi Link dan tambahkan href */}
+            <Link
+              href="/experiences"
+              className="bg-[#467B98] text-white px-8 py-3 rounded-full font-semibold hover:bg-[#2F5E75] transition-colors shadow-md inline-flex items-center gap-2 w-max"
+            >
               What We Do <span className="text-sm">›</span>
-            </button>
+            </Link>
           </div>
         </div>
 

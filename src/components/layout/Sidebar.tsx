@@ -14,9 +14,9 @@ export default function Sidebar({ isOpen, close }: SidebarProps) {
     { label: "Home", href: "/" },
     { label: "Contact Us", href: "/contact" },
     { label: "Our Services", href: "/servis" }, // Mengarah ke ID section di halaman Home
-    { label: "Our Specialities", href: "#" },
-    { label: "Our Experiences", href: "#experiences" }, // Mengarah ke ID section
-    { label: "Simulasi CFD", href: "#" },
+    { label: "Our Specialities", href: "/specialities" },
+    { label: "Our Experiences", href: "/experiences" }, // Mengarah ke ID section
+    { label: "Simulasi CFD", href: "/jasa-simulasi-cfd" },
     { label: "Simulasi FEM", href: "#" },
   ];
 
