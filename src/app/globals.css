@@ -1,26 +1,84 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+/* 1. Konfigurasi Tema Kustom (Pengganti tailwind.config.ts) */
+@theme {
+  /* Warna Brand Infimech */
+  --color-brand-navy: #1E3A8A; /* Warna tombol utama & footer */
+  --color-brand-blue: #3B82F6; /* Warna aksen & hover */
+  --color-brand-light: #EEF2FF; /* Warna background sidebar menu */
+  --color-brand-text: #334155; /* Warna default teks */
+
+  /* Jika kamu butuh mengatur ulang breakpoint atau shadow, bisa ditambah di sini */
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
+/* 2. Base Styles (Pengaturan dasar HTML & Body) */
+@layer base {
   :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+    --background: #ffffff;
+    --foreground: #171717;
+  }
+
+  /* Custom posisi panah navigasi Swiper agar sejajar dengan pagination di bawah */
+.swiper-button-next,
+.swiper-button-prev {
+  top: auto !important;
+  bottom: 0px !important;
+}
+
+.swiper-button-prev {
+  left: 35% !important;
+}
+
+.swiper-button-next {
+  right: 35% !important;
+}
+
+/* Penyesuaian jarak di layar kecil */
+@media (max-width: 768px) {
+  .swiper-button-prev { left: 20% !important; }
+  .swiper-button-next { right: 20% !important; }
+}
+
+  /* Secara default desain referensi menggunakan tema terang (light mode).
+     Agar tidak bentrok jika browser user menggunakan dark mode,
+     kita kunci warnanya ke tema terang untuk saat ini. */
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --background: #ffffff;
+      --foreground: #171717;
+    }
+  }
+
+  html {
+    /* Memberikan efek scroll yang halus jika ada anchor link antar section */
+    scroll-behavior: smooth;
+  }
+
+  body {
+    color: var(--foreground);
+    background: var(--background);
+    /* Menghilangkan margin bawaan browser (meski Tailwind sudah otomatis meresetnya) */
+    margin: 0;
+    padding: 0;
+    /* Pastikan overflow-x hidden agar tidak ada scroll horizontal yang bocor */
+    overflow-x: hidden; 
+  }
+
+  /* Mengganti warna default selection text agar sesuai tema brand */
+  ::selection {
+    background-color: var(--color-brand-blue);
+    color: #ffffff;
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+/* 3. Custom Utilities (Opsional, untuk class yang tidak ada di Tailwind) */
+@layer utilities {
+  /* Contoh: class untuk menyembunyikan scrollbar tapi tetap bisa di-scroll */
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+  .no-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
 }
